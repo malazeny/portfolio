@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaz Elbadri</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+<!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Malaz Elbadri</a>
+        <div class="nav-links">
+            <a href="index.html#projects" class="nav-link">Projects</a>
+            <a href="fun.html" class="nav-link">Fun</a>
+            <a href="about.html" class="nav-link">About</a>
+        </div>
+    </nav>
+    
+<!-- Project Content -->
+    <section class="project-details">
+        <div class="project-header">
+            <h1>Look Down!</h1>
+            <div class="project-meta">
+                <span class="project-category">React.JS / Web Design </span>
+                <span class="project-date">2025</span>
+            </div>
+        </div>
+        
+        <div class="project-hero video-hero">
+            <video class="full-width-img" autoplay muted loop playsinline>
+                <source src="images/p5/Screen Recording 2026-04-23 at 7.16.56 PM.mov" type="video/mp4">
+        </div>
+        
+        <div class="project-content">
+            <div class="project-description">
+                <h2>Concept</h2>
+                <p>
+                  Look Down! is a digital archive that recontextualizes overlooked street-level art in New York City. The project highlights how small visual details in urban environments are often ignored, encouraging users to slow down and observe their surroundings more intentionally.
+                </p>
+              </div>
+
+              <div class="project-description">
+                <h2>Interaction Design</h2>
+                <p>
+                  The experience is driven by user-controlled filtering, allowing visitors to explore images by borough (Queens, Manhattan, Brooklyn). A randomized shuffle system reorders images on load to simulate a non-linear, discovery-based archive rather than a fixed gallery.
+                </p>
+              </div>
+
+              <div class="project-description">
+                <h2>Technical Breakdown</h2>
+                <p>
+                  Built with React and Vite, the project uses a state-driven filtering system to dynamically render images from a JSON dataset. The gallery is generated using map(), and filters are handled through React state (useState). A shuffle function randomizes image order on initial load to create a more organic browsing experience.
+                </p>
+              </div>
+
+              <div class="project-gallery">
+                <h2>Project Gallery</h2>
+                <div class="gallery-grid">
+                  <img src="images/lookdown/front.png" alt="Front Page">
+                  <img src="images/lookdown/pictures.png" alt="pick your cards">
+                  <img src="images/lookdown/pics.png" alt="Your selected cards">
+                </div>
+              </div>
+
+              <div class="project-description">
+                <h2>Data Structure</h2>
+                <p>
+                  All images are stored in a structured JSON file containing metadata such as location and time of day. This allows for scalable filtering and makes it easy to extend the archive with new cities or categories.
+                </p>
+              </div>
+              
+              <div class="project-description">
+                <h2>User Experience Goal</h2>
+                <p>
+                  The interface was designed to feel minimal and exploratory, removing traditional navigation patterns in favor of browsing and discovery. The goal was to mimic the feeling of walking through a city and noticing unexpected visual moments.
+                </p>
+              </div>
+
+                <div class="project-video">
+                    <h2>Code</h2>
+                    <a class="github-link" href="https://github.com/malazeny/lookdown" target="_blank">
+                      View on GitHub →
+                    </a>
+                  </div>
+                
+                  <div class="project-tech">
+                    <h3>Technologies Used</h3>
+                    <ul>
+                        <li>React.JS</li>
+                        <li>Vite</li>
+                    </ul>
+                </div>
+            </div>
+
+            
+            
+            <div class="project-navigation">
+                <a href="project4.html" class="btn previous-project">← Previous Project</a>
+                <a href="index.html#projects" class="btn">All Projects</a>
+            </div>
+        </div>
+    </section>
+    
+<!-- Footer -->
+    <footer>
+      <div class="footer-content">
+          <div class="footer-logo">Malaz Elbadri</div>
+          <div class="social-links">
+              <a href="https://github.com/malazeny" class="social-link" target="_blank">
+                  <i class="fab fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/malazelbadri/" class = "social-link" target="_blank">
+                  <i class= "fab fa-linkedin-in" ></i>
+              </a>
+              </a>
+              <a href="https://www.instagram.com/mal4z/" class="social-link" target="_blank">
+                  <i class="fab fa-instagram"></i>
+              </a>
+          </div>
+      </div>
+      <div class="copyright">
+          © 2025 Malaz. All rights reserved.
+      </div>
+  </footer>
+    
+    <script>
+
+// Animation
+        gsap.from(".project-header", {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            ease: "power3.out"
+        });
+        
+        gsap.from(".project-hero img", {
+            opacity: 0,
+            scale: 1.05,
+            duration: 1.2,
+            delay: 0.3,
+            ease: "power3.out"
+        });
+        
+        gsap.from(".project-content", {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            delay: 0.5,
+            ease: "power3.out"
+        });
+        
+// Scroll Animation
+        gsap.registerPlugin(ScrollTrigger);
+        
+        gsap.utils.toArray(".project-gallery img").forEach((img, i) => {
+            gsap.from(img, {
+                scrollTrigger: {
+                    trigger: img,
+                    start: "top bottom",
+                    end: "center center",
+                    scrub: true
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                delay: i * 0.2
+            });
+        });
+    </script>
+
+</body>
+</html>

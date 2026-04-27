@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaz Elbadri</title>
+    <link rel="stylesheet" href="styles.css">
+     
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js"></script>
+</head>
+<body>
+<!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Malaz Elbadri</a>
+        <div class="nav-links">
+            <!-- <a href="#home" class="nav-link">Home</a> -->
+            <a href="index.html#projects" class="nav-link">Projects</a>
+            <a href="fun.html" class="nav-link">Fun</a>
+            <a href="about.html" class="nav-link">About</a>
+        </div>
+    </nav>
+
+<!-- Hero -->
+    <section id="home" class="hero">
+        <canvas id="hero-canvas"></canvas> 
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" id="typewriter"></h1>
+            <h2 class="hero-subtitle">
+                <span id="changing-text"></span>
+              </h2>
+            <!-- <a href="#projects" class="btn">View My Work</a> -->
+            <a href="#projects" class="scroll-arrow">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+<!-- Projects -->
+    <section id="projects" class="section">
+        <div class="projects-grid">
+           <!-- Project 1 -->
+            <a href="project3.html" class="project-card">
+                <div class="project-img" data-title="Glimpo">
+                    <img src="images/glimpo/game.jpg" alt="Project 4">
+                </div>
+            </a> 
+            <!-- Project 2 -->
+            <a href="project2.html" class="project-card">
+                <div class="project-img" data-title="Kindled Flames">
+                    <img src="images/kindled/darklight.jpeg" alt="Project 3">
+                </div>
+            </a>
+            <!-- Project 3 -->
+            <a href="project4.html" class="project-card">
+                <div class="project-img" data-title="Digital Tarot Card Reader">
+                    <img src="images/tarot/laptopmockuptarot.png" alt="Project 3">
+                </div>
+            </a>  
+             <!-- Project 4 -->
+              <a href="project1.html" class="project-card">
+                <div class="project-img" data-title="Look Down!">
+                    <img src="images/p5/archivefront.png" alt="Project 2">
+                </div>
+            </a>
+        </div> 
+    </section>
+
+<!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Malaz Elbadri</div>
+            <div class="social-links">
+                <a href="https://github.com/malazeny" class="social-link" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/malazelbadri/" class = "social-link" target="_blank">
+                    <i class= "fab fa-linkedin-in" ></i>
+                </a>
+                </a>
+                <a href="https://www.instagram.com/mal4z/" class="social-link" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Malaz. All rights reserved.
+        </div>
+    </footer>
+
+    
+      
+</body>
+</html>
+
+
+<script>
+    (function(){
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      const PINK = 'rgba(246,167,180,';
+    
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+    
+      let mx = canvas.width / 2, my = canvas.height / 2;
+      let tx = mx, ty = my;
+    
+      // only track mouse over the hero section
+      const hero = document.getElementById('home');
+      hero.addEventListener('mousemove', e => {
+        const r = hero.getBoundingClientRect();
+        mx = e.clientX - r.left;
+        my = e.clientY - r.top;
+      });
+    
+      const pts = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - .5) * 0.4,
+        vy: (Math.random() - .5) * 0.4,
+        r: Math.random() * 1.5 + 0.5
+      }));
+    
+      function draw() {
+        const W = canvas.width, H = canvas.height;
+        tx += (mx - tx) * 0.06;
+        ty += (my - ty) * 0.06;
+    
+        ctx.clearRect(0, 0, W, H);
+    
+        // soft glow that follows cursor
+        const g = ctx.createRadialGradient(tx, ty, 0, tx, ty, 180);
+        g.addColorStop(0, PINK + '0.13)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+    
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+    
+          const dx = p.x - tx, dy = p.y - ty;
+          const d = Math.sqrt(dx * dx + dy * dy);
+    
+          if (d < 140) {
+            ctx.beginPath();
+            ctx.strokeStyle = PINK + (1 - d / 140) * 0.45 + ')';
+            ctx.lineWidth = 0.7;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(tx, ty);
+            ctx.stroke();
+          }
+    
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = d < 140 ? PINK + '1)' : PINK + '0.4)';
+          ctx.fill();
+        }
+    
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+    </script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const titleText = "Hi! I'm Malaz Elbadri";
+        const titleEl = document.getElementById("typewriter");
+    
+        const words = [
+            "Creative coder",
+            "Visual storyteller",
+            "Interactive designer",
+            "Design technologist"
+        ];
+        const subtitleEl = document.getElementById("changing-text");
+    
+        // -------- TITLE TYPEWRITER --------
+        let i = 0;
+    
+        function typeTitle() {
+            if (i < titleText.length) {
+                titleEl.textContent += titleText.charAt(i);
+                i++;
+                setTimeout(typeTitle, 80);
+            } else {
+                // start subtitle AFTER title finishes
+                setTimeout(startSubtitle, 500);
+            }
+        }
+    
+        // -------- SUBTITLE LOOP --------
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+    
+        function startSubtitle() {
+            typeSubtitle();
+        }
+    
+        function typeSubtitle() {
+            const currentWord = words[wordIndex];
+    
+            if (isDeleting) {
+                charIndex--;
+            } else {
+                charIndex++;
+            }
+    
+            // ✅ FIX: always use charIndex AFTER updating it
+            subtitleEl.textContent = currentWord.substring(0, charIndex);
+    
+            let speed = isDeleting ? 50 : 90;
+    
+            // finished typing full word
+            if (!isDeleting && charIndex === currentWord.length) {
+                if (wordIndex === words.length - 1) return; // stop on last
+                isDeleting = true;
+                speed = 1200; // pause before deleting
+            }
+    
+            // finished deleting
+            else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex++;
+                speed = 300;
+            }
+    
+            setTimeout(typeSubtitle, speed);
+        }
+    
+        typeTitle();
+    });
+    </script>

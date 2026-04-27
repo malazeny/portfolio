@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun Projects | Malaz Elbadri</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Malaz Elbadri</div>
+    <div class="nav-links">
+      <a href="index.html#fun-project" class="nav-link">Projects</a>
+      <a href="fun.html" class="nav-link">Fun</a>
+      <a href="about.html" class="nav-link">About</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Fun Projects</h1>
+      <p class="hero-subtitle">Collection of creative experiments and playful projects</p>
+      <a href="#fun-projects" class="scroll-arrow">
+        <i class="fas fa-chevron-down"></i>
+    </a>
+    </div>
+  </section>
+
+  <!-- Fun Projects Grid -->
+  <div id="fun-projects" >
+  <div class="fun-project">
+    <div class="fun-project-info">
+      <h3 class="fun-project-title">Hand Ashtray</h3>
+      <p class="fun-project-text">
+        Just for fun, I scanned my hands using Polycam, a 3D scanning app. I then exported it and had it 3D printed it to create an ashtray 
+        that is in the shape of my hands
+      </p>
+    </div>
+    <div class="fun-project-gallery">
+      <img src="images/fun/mainhand.png">
+      <img src="images/fun/IMG_7084.jpg">
+      <img src="images/fun/IMG_7420.jpg"> 
+    </div>
+  </div>
+
+  <div class="fun-project">
+    <div class="fun-project-info">
+      <h3 class="fun-project-title">Arduino and P5.js Connection</h3>
+      <p class="fun-project-text">
+        Using the  p5.serialport library I connected an Arduino to P5.js and experimented with how
+         I can control LED lights using hand detection using the P5.js camera. I was going to 
+         integrate this into my Kindled Flames project but I ran into some issues with the connection and 
+         I wasn't able to get it working in time but I hope to revisit this project in the future and see
+          how I can use it in an installation.
+      </p>
+    </div>
+    <div class="fun-project-media">
+      <video autoplay controls muted loop playsinline>
+        <source src="images/fun/p5arduino.mov" type="video/mp4">
+      </video>
+    </div>
+  
+  </div>
+
+  <div class="fun-project painting-project">
+
+    <div class="fun-project-info">
+      <h3 class="fun-project-title">Paintings</h3>
+      <p class="fun-project-text">
+        These are some paintings I did when exploring painting with acryclic paint for the fist time. 
+        On the left is a painting of Jane Birkin and her Serge Gainsbourg. On the left I recreated The 
+        Son of Man by René Magritte, one of my favorite surrealst painters.
+      </p>
+    </div>
+    <div class="fun-project-gallery">
+      <img src="images/fun/janeberkin.JPEG">
+      <img src="images/fun/magritte.JPEG">
+    </div>
+  </div>
+  
+  <div class="fun-project poster-project">
+    <div class="fun-project-info">
+      <h3 class="fun-project-title">Psychedelic poster designs</h3>
+      <p class="fun-project-text">
+        For one of my classes we were asked to create a project based on a topic of our choosing.
+        Exploring the 1960's psychedelic art movement, I created a series of posters inspired by the style of that era. 
+        I used photoshop to create the posters and I was really inspired by the work of artists like Wes Wilson and Victor Moscoso. 
+      </p>
+
+    </div>
+    <div class="fun-project-gallery">
+      <img src="images/fun/poster4.png">
+      <img src="images/fun/IMG_7421.JPG">
+      <img src="images/fun/IMG_7430.JPG">
+    </div>
+  
+  </div>
+</div>
+
+  
+    
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+      <div class="footer-logo">Malaz Elbadri</div>
+      <div class="social-links">
+          <a href="https://github.com/malazeny" class="social-link" target="_blank">
+              <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/malazelbadri/" class = "social-link" target="_blank">
+              <i class= "fab fa-linkedin-in" ></i>
+          </a>
+          </a>
+          <a href="https://www.instagram.com/mal4z/" class="social-link" target="_blank">
+              <i class="fab fa-instagram"></i>
+          </a>
+      </div>
+  </div>
+  <div class="copyright">
+      © 2025 Malaz. All rights reserved.
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <span class="close">&times;</span>
+  <img class="lightbox-img" id="lightbox-img" src="">
+  <div class="nav prev">&#10094;</div>
+  <div class="nav next">&#10095;</div>
+</div>
+</body>
+</html>
+
+<script>
+  const projects = document.querySelectorAll('.fun-project');
+  
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  
+  let currentImages = [];
+  let currentIndex = 0;
+  
+  projects.forEach(project => {
+    const images = project.querySelectorAll('.fun-project-gallery img');
+  
+    images.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        currentImages = images;
+        currentIndex = index;
+        showImage();
+        lightbox.classList.add('active');
+      });
+    });
+  });
+  
+  function showImage() {
+    lightboxImg.src = currentImages[currentIndex].src;
+  }
+  
+  // Next
+  document.querySelector('.next').addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    showImage();
+  });
+  
+  // Prev
+  document.querySelector('.prev').addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    showImage();
+  });
+  
+  // Close
+  document.querySelector('.close').addEventListener('click', () => {
+    lightbox.classList.remove('active');
+  });
+  
+  // Click outside closes
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove('active');
+    }
+  });
+  </script>
