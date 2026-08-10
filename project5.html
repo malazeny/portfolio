@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaz Elbadri</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js"></script>
+</head>
+
+<div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-img" id="lightbox-img" src="">
+    <div class="nav prev">&#10094;</div>
+    <div class="nav next">&#10095;</div>
+  </div>
+<body>
+<!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Malaz Elbadri</a>
+        <div class="nav-links">
+            <a href="index.html#projects" class="nav-link">Projects</a>
+            <a href="fun.html" class="nav-link">Fun</a>
+            <a href="about.html" class="nav-link">About</a>
+        </div>
+    </nav>
+
+<!-- Project Content -->
+    <section class="project-details">
+        <div class="project-header">
+            <h1>Curl Doctor</h1>
+            <div class="project-meta">
+                <span class="project-category">App Design / Development</span>
+                <span class="project-date">2026</span>
+            </div>
+        </div>
+
+        <div class="project-hero">
+            <img src="images/curldoctor/curldoctorfront.png" alt="Curl Doctor Project" class="full-width-img">
+        </div>
+
+        <div class="project-content">
+            <div class="project-description">
+                <h2>Concept</h2>
+                <p>
+                  Curly hair care is a deeply personal part of many people's identities, yet most people with curly hair spend years using the wrong products and routines because generic advice doesn't account for their unique hair type, porosity, or goals. As someone with curly hair, I experienced this firsthand, spending hours watching TikToks and YouTube videos just to piece together advice with no centralized source.
+                </p>
+                <p>
+                  I wanted to build something that felt like a knowledgeable friend who understood your specific hair, not a one-size-fits-all guide. Curl Doctor is a personalized mobile app that takes users through a detailed hair quiz, then generates a custom routine, product recommendations, and daily tasks tailored to their exact profile. It also includes tools to track wash days, log hair progress through a photo journal, and get product recommendations based on curl type.
+                </p>
+              </div>
+
+              <div class="project-description">
+                <h2>Research &amp; the Problem</h2>
+                <p>
+                  Planning a proper curly hair routine is overwhelming. According to surveys within the curly hair community on Reddit (r/curlyhair, 2M+ members), most users report spending months or years using the wrong products before understanding their hair's actual needs, since curl pattern, porosity, density, and scalp condition all require completely different approaches.
+                </p>
+                <p>
+                  Existing resources are extremely fragmented, YouTube for styling, Reddit for product recommendations, one app for ingredient checking, a blog for routine advice, but none of them know a person's actual hair profile. Looking at competitors like Curly Hair Scanner &amp; Care Plan and Hair Snap Health &amp; Style Scan confirmed this gap: strong single features (ingredient checking, AI photo scans) but no personalization, no routine builder, and no progress tracking tied to an actual hair profile. That gap is what Curl Doctor was built to fill, acting as a single, personalized hub that learns each person's hair profile through a quiz and turns it into a routine, product list, daily tasks, and wash day steps.
+                </p>
+              </div>
+
+              <div class="project-description">
+                <h2>Design</h2>
+                <p>
+                  Before any UI work, I mapped the user flow with rough sketches: onboarding → quiz → dashboard → feature tabs. From there I prototyped the landing, onboarding, and quiz screens in Figma before moving into code.
+                </p>
+                <p>
+                  For the visual language, I looked at wellness and personal-care apps to find a tone that felt caring and grounded rather than like a generic productivity tool. That translated into rounded corners throughout, a warm cream base instead of a stark white interface, and a small distinct color per dashboard section (cream, black, rust, and mint) to add variety without loud colors. Typography uses the device's native system font (San Francisco on iOS) at bold weights for headings and regular weights for body text, so everything renders crisply and feels familiar.
+                </p>
+                <div class="gallery-grid">
+                  <img src="images/curldoctor/sketches.png" alt="Screen planning sketches">
+                </div>
+                <p>
+                  From the sketches I moved into Figma to prototype the landing, onboarding, and quiz screens before writing any code.
+                </p>
+                <div class="gallery-grid">
+                  <img src="images/curldoctor/figma.png" alt="Figma prototype">
+                </div>
+              </div>
+
+              <div class="project-description">
+                <h2>Core Features</h2>
+                <p>
+                  <strong>Hair Quiz</strong> — an 11-question quiz covering curl pattern, porosity, density, scalp type, concerns, and goals.<br>
+                  <strong>Personalized Routine</strong> — daily, weekly, monthly, and quarterly steps generated from the quiz answers.<br>
+                  <strong>Product Recommendations</strong> — real products scored and matched against the user's hair concerns and curl type.<br>
+                  <strong>Personalized Dashboard</strong> — daily tasks, a curl streak tracker, wash day status, and a progress overview.<br>
+                  <strong>Wash Day Routine</strong> — a step-by-step checklist personalized to porosity, scalp type, and concerns.<br>
+                  <strong>Weekly Check-In</strong> — a quick 3-question check-in on curls, scalp, and routine consistency, logged over time.<br>
+                  <strong>Photo Journal</strong> — logging wash day photos with captions to visually track hair progress.<br>
+                  <strong>Profile &amp; Editable Hair Data</strong> — users can update their hair profile at any time and have the routine, tasks, and products regenerate automatically.
+                </p>
+              </div>
+
+              <div class="project-description">
+                <h2>Technical Breakdown</h2>
+                <p>
+                  Curl Doctor was built with <strong>React Native</strong> and <strong>Expo Router</strong> for file-based navigation, chosen for familiarity and because every file inside <code>/app</code> becomes a screen automatically with no manual route registration. There's no backend: all user data (quiz answers, curl streak, completed tasks, wash day dates, weekly check-ins, and journal entries) is stored locally on-device with <strong>AsyncStorage</strong>, keeping the app fast, free to run, and fully private.
+                </p>
+                <div class="screenshot-grid">
+                  <img src="images/curldoctor/onboarding.png" alt="Onboarding flow">
+                  <img src="images/curldoctor/login.png" alt="Sign in flow">
+                </div>
+                <p>
+                  The 11-question quiz is driven by a single dynamic component that handles text input, single-select, and multi-select questions, with an animated progress bar tracking completion. On submit, the routine page pulls the saved quiz answers and passes them into a <code>generateRoutine()</code> function that builds a full plan across four timeframes based on the user's concerns, goals, porosity, scalp type, heat use, and whether their hair is color-treated.
+                </p>
+                <div class="screenshot-grid">
+                  <img src="images/curldoctor/quiz.png" alt="Hair quiz">
+                  <img src="images/curldoctor/routine.png" alt="Routine generator">
+                </div>
+                <p>
+                  The dashboard reloads every time it comes into focus so the streak and checklist stay accurate: the streak is tracked across a 7-day array, and completing all daily tasks marks the current day and updates the count. The wash day checklist works the same way through <code>generateWashDaySteps()</code>, generating personalized steps (for example, a biweekly protein treatment for high-porosity hair, or a clarifying step for oily scalps) that only let the user complete the day once every step is checked off.
+                </p>
+                <div class="screenshot-grid">
+                  <img src="images/curldoctor/dashboard.png" alt="Dashboard streak and checklist">
+                  <img src="images/curldoctor/washday.png" alt="Wash day routine">
+                  <img src="images/curldoctor/checkin.png" alt="Weekly check-in">
+                </div>
+                <p>
+                  Product recommendations work off a JSON catalog of real products tagged by hair concern and curl type. Each product is scored by counting how many tags match the user's profile, then sorted so the best matches surface first. The photo journal uses <code>expo-image-picker</code> to take or select a photo, then stores the photo URI, caption, and date in AsyncStorage, rendering entries in a two-column grid with the most recent first. The profile page reuses the same quiz question data (filtered to drop the name question) so editing a hair profile automatically regenerates the routine, dashboard tasks, and product matches on the next load.
+                </p>
+                <div class="screenshot-grid">
+                  <img src="images/curldoctor/productrecs.png" alt="Product recommendations">
+                  <img src="images/curldoctor/curljournal.png" alt="Photo journal">
+                  <img src="images/curldoctor/profile.png" alt="Profile">
+                </div>
+              </div>
+
+              <div class="project-description">
+                <h2>Reflection</h2>
+                <p>
+                  Curl Doctor was my first full app coding project, and it taught me how much thought goes into making an app feel personal. The biggest challenge was making sure the quiz answers had a meaningful effect in every part of the app, which took real planning around how the data flowed. I also underestimated how much visual design affects how people interact with an app: my first dashboard felt flat and boring, and iterating on spacing and color made it feel much calmer to use. It gave me a lot of confidence handling data, structuring a multi-screen app, and thinking through user experience end to end.
+                </p>
+                <p>
+                  The current version has real limitations: AsyncStorage works well for small amounts of local data but has size constraints as journal photos and check-in history grow, and login currently uses hardcoded demo credentials rather than real authentication, so it doesn't support multiple users. Planned next steps include daily task reminders and a weekly check-in nudge, replacing the hardcoded ingredient list with real AI-based ingredient analysis, and a dedicated wash day streak separate from the daily task streak.
+                </p>
+              </div>
+
+              <div class="project-description">
+                <h2>Try It Yourself</h2>
+                <p>
+                  The app isn't published to the App Store, but you can pull the code and run it locally with Expo, then sign in with the demo account below.
+                </p>
+                <p>
+                  <strong>Email:</strong> hello@curldoctor.com<br>
+                  <strong>Password:</strong> curl2025
+                </p>
+              </div>
+
+              <div class="project-description">
+                <h2>App Demo</h2>
+                <p>
+                  A full walkthrough of Curl Doctor, from onboarding through the quiz, dashboard, routine, and photo journal.
+                </p>
+                <div class="plain-video">
+                  <video controls src="videos/curldoctor/curldoctordemo.mp4"></video>
+                </div>
+              </div>
+
+                <div class="project-video">
+                    <h2>Code</h2>
+                    <a class="github-link" href="https://github.com/malazeny/curl-doctor" target="_blank">
+                      View on GitHub →
+                    </a>
+                  </div>
+
+                  <div class="project-tech">
+                    <h3>Technologies Used</h3>
+                    <ul>
+                        <li>React Native</li>
+                        <li>Expo / Expo Router</li>
+                        <li>AsyncStorage</li>
+                        <li>expo-image-picker</li>
+                        <li>Figma</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-navigation">
+                <a href="index.html#projects" class="btn">All Projects</a>
+                <a href="project3.html" class="btn next-project">Next Project →</a>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer -->
+    <footer>
+      <div class="footer-content">
+          <div class="footer-logo">Malaz Elbadri</div>
+          <div class="social-links">
+              <a href="https://github.com/malazeny" class="social-link" target="_blank">
+                  <i class="fab fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/malazelbadri/" class = "social-link" target="_blank">
+                  <i class= "fab fa-linkedin-in" ></i>
+              </a>
+              </a>
+              <a href="https://www.instagram.com/malazework/" class="social-link" target="_blank">
+                  <i class="fab fa-instagram"></i>
+              </a>
+          </div>
+      </div>
+      <div class="copyright">
+          © 2025 Malaz. All rights reserved.
+      </div>
+  </footer>
+
+    <script>
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+let currentImages = [];
+let currentIndex = 0;
+
+const galleries = document.querySelectorAll('.gallery-grid, .screenshot-grid');
+
+galleries.forEach(gallery => {
+  const images = gallery.querySelectorAll('img');
+
+  images.forEach((img, index) => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', () => {
+      currentImages = images;
+      currentIndex = index;
+      showImage();
+      lightbox.classList.add('active');
+    });
+  });
+});
+
+function showImage() {
+  lightboxImg.src = currentImages[currentIndex].src;
+}
+
+document.querySelector('.next').addEventListener('click', () => {
+  currentIndex = (currentIndex + 1) % currentImages.length;
+  showImage();
+});
+
+document.querySelector('.prev').addEventListener('click', () => {
+  currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+  showImage();
+});
+
+document.querySelector('.close').addEventListener('click', () => {
+  lightbox.classList.remove('active');
+});
+
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) {
+    lightbox.classList.remove('active');
+  }
+});
+
+// Animation
+        gsap.from(".project-header", {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            ease: "power3.out"
+        });
+
+        gsap.from(".project-hero img", {
+            opacity: 0,
+            scale: 1.05,
+            duration: 1.2,
+            delay: 0.3,
+            ease: "power3.out"
+        });
+
+        gsap.from(".project-content", {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            delay: 0.5,
+            ease: "power3.out"
+        });
+
+// Scroll Animation
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray(".project-content img, .gallery-placeholder, .video-placeholder").forEach((img, i) => {
+            gsap.from(img, {
+                scrollTrigger: {
+                    trigger: img,
+                    start: "top bottom",
+                    end: "center center",
+                    scrub: true
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                delay: i * 0.2
+            });
+        });
+    </script>
+
+</body>
+</html>
